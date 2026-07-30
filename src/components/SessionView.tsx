@@ -10,6 +10,7 @@ type SessionViewProps = {
   summary: CallSummary | null;
   avatarVideoEl: HTMLVideoElement | null;
   agentState: string;
+  statusMessage?: string | null;
   onEnd: () => void;
   onDismissSummary: () => void;
 };
@@ -19,6 +20,7 @@ export function SessionView({
   summary,
   avatarVideoEl,
   agentState,
+  statusMessage,
   onEnd,
   onDismissSummary,
 }: SessionViewProps) {
@@ -99,8 +101,9 @@ export function SessionView({
 
         <div className="mt-auto flex flex-col gap-4 p-5 md:flex-row md:items-end md:justify-between md:p-8">
           <p className="max-w-md text-sm text-white/75">
-            Speak naturally — Aura can book, retrieve, change, or cancel
-            appointments. Tool activity appears on the right.
+            {statusMessage
+              ? statusMessage
+              : "Speak naturally — Aura can book, retrieve, change, or cancel appointments. Tool activity appears on the right."}
           </p>
           <ToolCallPanel events={toolEvents} />
         </div>
